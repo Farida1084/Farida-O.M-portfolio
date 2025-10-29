@@ -1,67 +1,68 @@
 import React, { useState, useEffect } from "react";
-import {motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaExternalLinkAlt, FaTools, FaLightbulb, FaTimes } from "react-icons/fa";
 
-// 🔹 Import images
+// Import images
 import zenbook from "../public/ZenBook Duo 14.png";
 import nokia from "../public/Nokia XR21.png";
 import minimart from "../public/Minimart.png";
 import ipad from "../public/iPad Pro 2020.png";
 
-// 🔹 Project Data
+// Project Data
 const projects = [
   {
     id: 1,
     type: "uxui",
     title: "Valeria: Wellness App",
-    desc: "A UX/UI case study where I collaborated with classmates to design a wellness app focused on meditation, breathing exercises, and yoga sessions.",
+    desc: "A UX/UI case study focused on designing a mindfulness and wellness app that promotes balance through meditation, breathing, and yoga exercises.",
     shortDesc: "Meditation: short guided sessions for beginners. Breathing exercises: different techniques for daily routines. Yoga videos: varying lengths (15-60 min) to fit everyday schedules.",
     image: nokia,
     tools: ["Figma", "User Research", "Design System"],
-    learned: "I learned how to design for emotional engagement, structure content for wellness, and collaborate with classmates to create a cohesive product.",
-    link: "https://www.figma.com/design/HHi0I2dUvzwIe2B9gOBD3L/Interactive-prototype?node-id=0-1&t=P7XCHydVfYrfYdCl-1",
+    learned: "Learned to design for emotional engagement, structure user flows around wellbeing, and maintain clarity in cross-team collaboration.",
+    caseStudy: "https://www.figma.com/design/HHi0I2dUvzwIe2B9gOBD3L/Interactive-prototype?node-id=0-1",
+    prototype: "https://www.figma.com/proto/HHi0I2dUvzwIe2B9gOBD3L/Interactive-prototype",
   },
   {
     id: 2,
     type: "uxui",
-    title: "Coconnect",
-    desc: "A responsive personal website built as a school project where I and one of my classmate designed the interface and collaborated with developers who implemented the functionality.",
-    shortDesc: "In this project, I and one of my classmate worked closely with developers to ensure designs were technically feasible. We aimed to create a clear, intuitive user experience while maintaining design consistency.",
+    title: "Coconnect Website",
+    desc: "In this project, I and one of my classmate worked closely with developers to ensure designs were technically feasible. We aimed to create a clear, intuitive user experience while maintaining design consistency.",
+    shortDesc: "A responsive website concept built with classmates, focusing on clear communication and seamless handoff between design and development",
     image: zenbook,
     tools: ["Figma", "FigJam"],
-    learned: "I learned the importance of communication and collaboration between designers and developers, and how to adapt designs to technical constraints.",
-    link: "https://www.figma.com/design/SFdERj7JKmPeQs4d4iNwLQ/Untitled?node-id=0-1&t=JdPGKl7lgF4r0s00-1",
+    learned: "Enhanced design-to-dev communication and learned to adapt UI decisions based on technical constraints.",
+    caseStudy: "https://www.figma.com/design/SFdERj7JKmPeQs4d4iNwLQ/Untitled",
+    prototype: "https://www.figma.com/proto/SFdERj7JKmPeQs4d4iNwLQ/Untitled",
   },
   {
     id: 3,
     type: "frontend",
     title: "Minimart E-Commerce Platform",
-    desc: "A modern e-commerce platform developed with classmates where users can browse products, view details, and manage a shopping cart.",
-    shortDesc: "Users can view a list of products, check product details, add items to a cart, and complete simple checkout interactions.",
+    desc: " A responsive e-commerce web app built collaboratively in a team using React and Vite, designed in Figma and developed with a strong focus on usability, structure, and clean, maintainable code.",
+    shortDesc: "A responsive website concept built with classmates, focusing on clear communication and seamless handoff between design and development,",
     image: minimart,
     tools: ["React", "Context API", "FakeStore API", "Git & GitHub"],
-    learned: "I learned how to manage state with Context API, implement routing, and collaborate in a team to build a functional e-commerce platform.",
-    link: "https://group5webshop.netlify.app/",
+    learned: "Improved skills in state management, API handling, and teamwork in frontend environments.",
+    caseStudy: "https://group5webshop.netlify.app/",
   },
   {
     id: 4,
     type: "frontend",
     title: "Todo App",
-    desc: "A responsive to-do app built in React with local storage support, designed to help users manage daily tasks efficiently.",
-    shortDesc: "Users can add, edit, and delete tasks. State persists in local storage so tasks remain across sessions.",
+    desc: "A simple yet polished to-do app built in React with local storage to persist user data.",
+    shortDesc: "Lightweight productivity tool with persistent task management.",
     image: ipad,
     tools: ["React", "TailwindCSS", "Framer Motion"],
-    learned: "I learned to build scalable React components, manage component state effectively, and persist data using local storage.",
-    link: "https://todo-applikation-i-react.vercel.app/",
+    learned: "Learned to structure reusable components and handle local state.",
+    caseStudy: "https://todo-applikation-i-react.vercel.app/",
   },
 ];
 
 const Projects = () => {
-  const [filter, setFilter] = useState("uxui");
+  const [filter, setFilter] = useState("all");
   const [filtered, setFiltered] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Filter projects based on selection
   useEffect(() => {
     const results =
       filter === "all" ? projects : projects.filter((p) => p.type === filter);
@@ -77,16 +78,17 @@ const Projects = () => {
             Selected <span className="text-amber-400">Work</span>
           </h1>
           <p className="text-slate-400 max-w-2xl mx-auto text-lg leading-relaxed">
-            A selection of my UX/UI design explorations and front-end builds — where thoughtful design meets functionality and collaboration.
+            A selection of my UX/UI design explorations and front-end builds, 
+             where thoughtful design meets functionality and collaboration.
           </p>
         </header>
 
         {/* Filter Tabs */}
         <div className="flex justify-center mb-14 space-x-8 border-b border-slate-700 pb-3">
           {[
+            { key: "all", label: "All" },
             { key: "uxui", label: "UX / UI Design" },
             { key: "frontend", label: "Frontend" },
-            { key: "all", label: "All" },
           ].map(({ key, label }) => (
             <button
               key={key}
@@ -225,18 +227,31 @@ const Projects = () => {
                     </p>
                   </div>
 
-                  {/* Link */}
-                  <a
-                    href={selectedProject.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 px-6 py-2 rounded-full font-medium shadow-md transition"
-                  >
-                    {selectedProject.type === "uxui"
-                      ? "View Case Study"
-                      : "View Live Project"}{" "}
-                    <FaExternalLinkAlt size={13} />
-                  </a>
+                  {/* Links */}
+                  <div className="flex flex-wrap gap-4">
+                    <a
+                      href={selectedProject.caseStudy}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 px-6 py-2 rounded-full font-medium shadow-md transition"
+                    >
+                      {selectedProject.type === "uxui"
+                        ? "View Case Study"
+                        : "View Live Project"}{" "}
+                      <FaExternalLinkAlt size={13} />
+                    </a>
+
+                    {selectedProject.type === "uxui" && selectedProject.prototype && (
+                      <a
+                        href={selectedProject.prototype}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border border-amber-400 text-amber-400 px-6 py-2 rounded-full font-medium hover:bg-amber-400 hover:text-slate-900 transition"
+                      >
+                        View Prototype <FaExternalLinkAlt size={13} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>
